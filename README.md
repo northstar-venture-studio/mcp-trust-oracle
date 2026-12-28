@@ -21,6 +21,8 @@ Tools: `verify_mcp_trust` (10 free checks/day per IP, then $0.005) and `audit_mc
 
 [![Install MCP Server in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](cursor://anysphere.cursor-deeplink/mcp/install?name=mcp-trust-oracle&config=eyJ1cmwiOiJodHRwczovL21jcHRydXN0Lm5vcnRoc3RhcnZlbnR1cmVzdHVkaW8uY29tL21jcCJ9)
 [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP_Server_Trust_Oracle-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=mcp-trust-oracle&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcptrust.northstarventurestudio.com%2Fmcp%22%7D)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-northstar-venture-studio-mcp-trust-oracle-4be3f3b0/badge.svg)](https://www.tensorblock.co/mcp/servers/github-northstar-venture-studio-mcp-trust-oracle-4be3f3b0)
+
 
 The Cursor badge uses the official install deeplink. GitHub does not open `cursor://` links from a rendered README, so if the badge does nothing, copy this link into your browser's address bar:
 
