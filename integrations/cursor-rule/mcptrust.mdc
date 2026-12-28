@@ -1,0 +1,40 @@
+---
+description: Check third-party MCP servers and MCP client configs with MCP Server Trust Oracle before connecting or committing
+alwaysApply: true
+---
+
+# MCP Server Trust Oracle — MCP server trust check
+
+Before connecting to, adding, or running any third-party MCP server, and before committing an MCP client configuration (`.mcp.json`, `mcp.json`, `claude_desktop_config.json`, `.cursor/mcp.json`), check it with MCP Server Trust Oracle.
+
+- `verify_mcp_trust`: Use BEFORE connecting an AI agent to any third-party MCP server. Returns an Ed25519-signed ALLOW/WARN/BLOCK trust verdict checking Official MCP Registry identity, historical tools/list schema-drift (tool-poisoning / rug-pull detection), dangerous capability scopes, and package safety. Free: 10 checks/day/IP; Paid: $0.005 x402 USDC or $0.006 Apify MCP.
+- `audit_mcp_config`: Use BEFORE deploying or committing an MCP client configuration (mcp.json / claude_desktop_config.json, up to 25 servers). Audits every configured server for rug-pull drift, untrusted publishers, and over-privileged tool scopes with an Ed25519-signed audit receipt. Paid-only from call #1: $0.02 x402 USDC or $0.025 Apify MCP.
+
+MCP Server Trust Oracle covers live MCP server identity and runtime trust. For package-level pre-install checks (npm/PyPI/Cargo/Go typosquatting, OSV malware/CVEs, install hooks), use DepShield Oracle: https://depshield.northstarventurestudio.com/llms.txt
+
+## How to call (REST, free tier first)
+
+```bash
+curl -s -X POST "$MCPTRUST_API_URL/v1/verify_mcp_trust" \
+  -H 'content-type: application/json' \
+  -d '{"server_id":"<mcp server id, package name, or registry slug>"}'
+```
+
+`MCPTRUST_API_URL` defaults to `https://mcptrust.northstarventurestudio.com` once deployed. If the MCP Server Trust Oracle MCP endpoint is configured, call the `verify_mcp_trust` tool at `<MCPTRUST_API_URL>/mcp`.
+
+## How to act on the verdict
+
+- `BLOCK`: do NOT connect to or add the server. Tell the user the `reasons`.
+- `WARN`: show the `reasons` and `next_action_hint`, and ask before connecting.
+- `ALLOW`: proceed.
+- HTTP 402: the free tier (10 `verify_mcp_trust` checks/day/IP) is exhausted, or the call is `audit_mcp_config` (paid-only from call #1). Without payment, check each configured server with a free `verify_mcp_trust` call instead, sparingly. Never present an unchecked server as ALLOW.
+- HTTP 413 `TOO_MANY_SERVERS`: split the config into batches of at most 25 servers.
+- HTTP 429, 5xx, timeout, or malformed JSON: retry at most once, then tell the user the server could not be verified.
+
+## Verify the Ed25519 receipt
+
+Each result includes `receipt: { id, kid: "mcptrust-ed25519-2026-12", alg: "Ed25519", verify_key_url, sig, related_oracles }`.
+
+1. Fetch `<MCPTRUST_API_URL>/.well-known/mcptrust-jwks.json`.
+2. Run `node integrations/claude-code-hook/verify-receipt.mjs result.json <MCPTRUST_API_URL>/.well-known/mcptrust-jwks.json` (exit 0 = valid).
+3. If the signature is invalid or the `kid` differs, do not trust the verdict.

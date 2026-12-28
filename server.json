@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.northstar-venture-studio/mcp-trust-oracle",
+  "title": "MCP Server Trust Oracle",
+  "description": "Live MCP server identity, tool-poisoning drift, and mcp.json config audits for AI agents.",
+  "repository": {
+    "url": "https://github.com/northstar-venture-studio/mcp-trust-oracle",
+    "source": "github"
+  },
+  "websiteUrl": "https://mcptrust.northstarventurestudio.com/llms.txt",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcptrust.northstarventurestudio.com/mcp"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+name: "MCP Server Trust Oracle — MCP Config Audit"
+description: "Use BEFORE deploying or committing an MCP client configuration (.mcp.json, mcp.json, claude_desktop_config.json, .cursor/mcp.json; up to 25 servers per audit_mcp_config call). Audits every configured server for rug-pull drift, untrusted publishers, and over-privileged tool scopes with an Ed25519-signed receipt."
+author: "Northstar Venture Studio"
+branding:
+  icon: "shield"
+  color: "blue"
+inputs:
+  api-url:
+    description: "MCP Server Trust Oracle base URL"
+    required: false
+    default: "https://mcptrust.northstarventurestudio.com"
+  configs:
+    description: "Space- or comma-separated MCP config paths. Empty = auto-discover .mcp.json, mcp.json, claude_desktop_config.json, .cursor/mcp.json."
+    required: false
+    default: ""
+  fail-on:
+    description: "Fail the check on: block | warn | never"
+    required: false
+    default: "block"
+  fail-on-unverified:
+    description: "Fail if any server could not be verified (e.g. free tier exhausted)"
+    required: false
+    default: "false"
+  payment-signature:
+    description: "Optional base64 x402 v2 PAYMENT-SIGNATURE for paid audit_mcp_config ($0.02, paid-only from call #1). Without it, free verify_mcp_trust calls are used (10/day/IP)."
+    required: false
+    default: ""
+  verify-receipts:
+    description: "Verify Ed25519 receipts against /.well-known/mcptrust-jwks.json (kid mcptrust-ed25519-2026-12)"
+    required: false
+    default: "true"
+  jwks-url:
+    description: "Optional JWKS URL or local file path"
+    required: false
+    default: ""
+  timeout-ms:
+    description: "Per-request timeout in milliseconds"
+    required: false
+    default: "10000"
+outputs:
+  block:
+    description: "Number of BLOCK verdicts"
+  warn:
+    description: "Number of WARN verdicts"
+  unverified:
+    description: "Number of servers that could not be verified"
+  errors:
+    description: "Number of operational errors"
+  invalid_receipts:
+    description: "Number of receipts whose Ed25519 signature failed verification"
+runs:
+  using: "node20"
+  main: "mcptrust-action.mjs"
