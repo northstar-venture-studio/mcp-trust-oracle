@@ -1,5 +1,7 @@
 # MCP Server Trust Oracle
 
+**[Also available on Apify](https://apify.com/northstarventurestudio/mcp-trust-oracle)** — run this tool from Apify Store with a prefilled example, or connect to its MCP server using your Apify account.
+
 Live MCP server identity and runtime trust for AI agents. MCP Server Trust Oracle returns deterministic, Ed25519-signed `ALLOW` / `WARN` / `BLOCK` verdicts before an agent connects to a third-party MCP server, and audits MCP client configs (`mcp.json`, `claude_desktop_config.json`, `.cursor/mcp.json`) for up to 25 servers.
 
 It checks:
